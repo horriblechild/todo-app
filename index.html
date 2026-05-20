@@ -4,13 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
+        <div class="app-header">
+            <div class="header-top">
+                <h2 id="appTitle" class="editable-title">My Todo App</h2>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </div>
+        </div>
         <div class="app-info">
-            <h1>My Todo App</h1>
-            <p id="appTime" class="app-time">Loading current date and time...</p>
+            <h3 id="appTime" class="app-time">Loading current date and time...</h3>
         </div>
         <div class="input-section">
             <input 
@@ -23,6 +31,7 @@
         </div>
         <ul id="todoList" class="todo-list"></ul>
     </div>
+    
     <script src="script.js"></script>
 </body>
 </html>

@@ -1,8 +1,73 @@
 const todoInput = document.getElementById('todoInput');
 const addBtn = document.getElementById('addBtn');
 const todoList = document.getElementById('todoList');
+const themeToggle = document.getElementById('themeToggle');
+const appTitle = document.getElementById('appTitle');
 
 let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+// Theme Management
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    setTheme(savedTheme);
+    updateThemeToggleIcon(savedTheme);
+}
+
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    updateThemeToggleIcon(theme);
+}
+
+function updateThemeToggleIcon(theme) {
+    themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+}
+
+// Name Personalization (Inline Editing)
+function initName() {
+    const savedTitle = localStorage.getItem('appTitle');
+    if (savedTitle) {
+        appTitle.textContent = savedTitle;
+    }
+}
+
+function updateAppTitle(title) {
+    appTitle.textContent = title || 'My Todo App';
+}
+
+function startEditingTitle() {
+    appTitle.classList.add('editing');
+    appTitle.contentEditable = 'true';
+    appTitle.focus();
+    
+    // Select all text
+    const range = document.createRange();
+    range.selectNodeContents(appTitle);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+}
+
+function finishEditingTitle() {
+    appTitle.classList.remove('editing');
+    appTitle.contentEditable = 'false';
+    
+    let title = appTitle.textContent.trim();
+    
+    if (title) {
+        localStorage.setItem('appTitle', title);
+    } else {
+        localStorage.removeItem('appTitle');
+        updateAppTitle('');
+    }
+}
+
 
 function loadTodos() {
     if (!Array.isArray(todos)) {
@@ -227,5 +292,26 @@ todoInput.addEventListener('keypress', (e) => {
 loadTodos();
 renderTodos();
 updateAppTime();
+initTheme();
+initName();
 setInterval(renderTodos, 60000);
 setInterval(updateAppTime, 1000);
+
+// Event listeners for theme and name
+themeToggle.addEventListener('click', toggleTheme);
+
+// Title editing listeners
+appTitle.addEventListener('click', startEditingTitle);
+appTitle.addEventListener('blur', finishEditingTitle, true);
+appTitle.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        finishEditingTitle();
+    }
+});
+appTitle.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        e.preventDefault();
+        initName();
+    }
+});
